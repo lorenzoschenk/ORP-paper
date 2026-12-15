@@ -1,0 +1,19 @@
+\begin{abstract}
+Vision-language models (VLMs) increasingly serve as the high-level planner of robot systems: from an image and a goal
+they propose the next step and point at what to act on. Whether such a step and its target are right only becomes
+clear when the step is executed, and testing on a robot is slow, mixes planning errors with control errors, and yields
+little labelled data from the place where the system will run. We present a mixed reality testbed in which a person
+wearing a Meta Quest~3 acts as the robot's proxy. The VLM's plan and its target are shown in the room: SAM~2 turns the
+predicted point into a mask of the part to touch, anchored in 3D, and each step type has its own cue (an arc for a
+move, an arrow for a turn, the place for a put). The person carries out the step, or corrects the point or the step,
+or rejects it. The app has two modes: an autonomous mode in which the model checks progress on its own, as it would
+on a robot, and a data collection mode in which every turn is verified by the person and becomes a training sample
+taken from the model's own answers. A pilot comparison of five open VLMs inside the app shows \todo{one-line result}.
+Fine-tuning Qwen3.5-4B on \tbd{} samples collected with the app \todo{result: improves next-step accuracy from \tbd{}
+to \tbd{} and pointing from \tbd{} to \tbd{} on held-out scenes, compared with the same human time spent labelling at
+a desk}. \todo{Code and data release statement.}
+\end{abstract}
+
+\begin{IEEEkeywords}
+mixed reality, vision-language models, task planning, affordance grounding, human-in-the-loop data collection
+\end{IEEEkeywords}

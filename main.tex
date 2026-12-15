@@ -1,0 +1,50 @@
+% Main file of the paper. Overleaf picks it up as the main document (the only file with \documentclass).
+% Template: IEEE conference (IEEEtran, part of TeX Live / Overleaf). Switch the class for the venue we choose.
+\documentclass[conference]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+% Open points in the text. \todo{...} shows in orange; set \showtodosfalse to hide them for a clean PDF.
+\newif\ifshowtodos
+\showtodostrue
+\newcommand{\todo}[1]{\ifshowtodos{\color{orange}[TODO: #1]}\fi}
+% Numbers we do not have yet: shown as XX in red, so nothing invented slips into a draft.
+\newcommand{\tbd}{{\color{red}XX}}
+
+\begin{document}
+
+\title{Inferring and Visualizing Affordances for Online Robot Planning:\\
+A Mixed Reality Testbed with a Human as Robot Proxy}
+% Working title from the poster. Alternative: "See It, Correct It, Learn From It: Verifying VLM Robot Planners
+% in Mixed Reality and Fine-Tuning on the Corrections".
+
+\author{
+\IEEEauthorblockN{Lorenzo Schenk, Valentin Simonis, Ismail El Minawi, Constantin von Wuthenau, Chenyangguang Zhang}
+\IEEEauthorblockA{ETH Z\"urich}
+% TODO: author order, affiliations, e-mails; supervisor(s) as co-authors to be agreed.
+}
+
+\maketitle
+
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/related}
+\input{sections/system}
+\input{sections/collection}
+\input{sections/experiments}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

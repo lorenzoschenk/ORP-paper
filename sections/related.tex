@@ -1,0 +1,65 @@
+\section{Related Work}
+\label{sec:related}
+
+% Sources and the per-paper notes: notes/literature/ (A-F). Numbers quoted here are from the papers' abstracts as
+% recorded there; check the paper before the final version.
+
+\noindent\textbf{VLMs as planners and pointers.} Language models decompose a goal into steps that a robot can
+execute~\cite{ahn2022saycan,huang2022inner,liang2023code,song2023llmplanner}, and vision-language models do so from an
+image~\cite{driess2023palme,hu2023look,wake2024gpt4v,mu2023embodiedgpt}. Recent embodied VLMs add where to act: a point
+or region on the object or part~\cite{ji2025robobrain,robobrain2025robobrain2,geminiroboticsteam2025gemini,
+geminiroboticsteam2025gemini15}, and pointing has become a model capability of its own~\cite{deitke2025molmo,
+clark2026molmo2,clark2026molmopoint,yuan2024robopoint,zhou2025roborefer,nasiriany2024pivot,cheng2025pointarena}.
+Whether a step succeeded is likewise asked of a VLM~\cite{du2023success,duan2025aha,ma2025gvl,zhang2026r2vlm}.
+Benchmarks of egocentric planning show that open models are weak at choosing the next step from the current view and
+the history, and that fine-tuning on in-domain data raises them markedly~\cite{chen2023egoplan,qiu2024egoplan2,
+zhang2026chronograph}. Our planner produces the same outputs (next subtask, point on the part, place point, step
+check) with an off-the-shelf model~\cite{qwen2026qwen35,bai2025qwen3vl} and SAM~2~\cite{ravi2025sam2}; we contribute
+the loop that tests them in the real world and turns the test into training data. KALIE~\cite{tang2024kalie} fine-tunes
+a VLM on point labels without robot data, made in a desktop tool; ours are made in place, on the model's own answers.
+
+\noindent\textbf{Mixed reality task guidance.} Instructions registered in the world help people perform physical
+tasks~\cite{tang2003comparative,henderson2011exploring}, though not unconditionally~\cite{funk2016interactive}, and the
+design of the cue matters~\cite{liu2022precueing,liu2022sequential,seeliger2021exploring}. LLM- and VLM-driven AR
+assistants now generate the steps themselves~\cite{srinidhi2024xair,zhao2025guided,li2025satori,sun2026jarvis,
+mcgowan2025tim,bohus2024sigma,wu2026generative}, with tools to inspect the model's outputs~\cite{castelo2024argus}.
+Closest to ours, XaiR~\cite{srinidhi2024xair} back-projects a server VLM's answer into the room, and Guided
+Reality~\cite{zhao2025guided} pairs LLM steps with visual grounding. CookAR~\cite{lee2024cookar} highlights the part
+of a tool to grasp with a segmentation mask. These systems guide a person; none of them treats the person as a proxy
+for a robot to test the planner, and none turns the person's corrections into training data. Egocentric datasets of
+guided tasks such as HoloAssist~\cite{wang2023holoassist} record corrections by a human instructor and are labelled
+afterwards~\cite{grauman2022ego4d,damen2022rescaling}.
+
+\noindent\textbf{Mixed reality for robot data collection.} Headsets are standard devices for
+teleoperation~\cite{cheng2024opentelevision,iyer2024openteach,arunachalam2022holodex,ding2024bunnyvisionpro,
+jiang2025iris} and for robot-free demonstrations~\cite{duan2023ar2d2,chen2024arcap,nechyporenko2024armada,
+yang2024arcade,park2024dexhub,kareer2024egomimic,chi2024umi}. Most recently, several works show a running policy's
+prediction to the operator and record the corrections as training data: ARISE~\cite{fang2026arise} on a Quest~3
+previews a diffusion policy's next action chunk and lets the operator edit its waypoints; PHIL~\cite{jiang2026correct}
+draws a VLA's action chunk and lets the operator take over before a mistake; RoboPocket~\cite{fang2026robopocket} and
+SteerUMI~\cite{xu2026steerumi} collect corrections without a robot, with a phone or handheld grippers. All of them
+correct low-level motion. Works that show a language model's plan in a headset for approval~\cite{wanna2023multimodal,
+fang2024enabling,snegirev2026orcestra} do not record it as data, and iTeach~\cite{jaykumar2024iteach} corrects a
+robot's perception model. We correct the high-level decision, the next subtask and its target, with the person
+executing it.
+
+\noindent\textbf{Learning from corrections.} DAgger~\cite{ross2011reduction} labels the states the learner itself
+reaches; human-gated variants let the expert intervene only when needed~\cite{kelly2018hgdagger,
+mandlekar2020human,liu2023sirius,celemin2022interactive}. Correction data has been reported to be far more
+efficient than demonstrations: RaC~\cite{hu2025rac} matches a policy trained on about 89\,h of demonstrations with
+5\,h of recovery and correction data, and similar gains are reported for VLAs~\cite{wang2025genie,han2026dexhil,
+pi2025pistar06}. Corrections at the language level are cheap and useful training signals for hierarchical
+policies~\cite{shi2024yell,belkhale2024rth,shi2025hirobot}, and for VLMs and LLMs, training on corrections of the
+model's own outputs is data-efficient~\cite{yu2024rlhfv,agarwal2024onpolicy,chen2024retrospective}. The advantage of
+on-policy data rests on compounding covariate shift~\cite{spencer2021feedback}, which is weaker for a planner whose
+mistakes are corrected before they change the scene; we therefore compare data sources at equal human time rather than
+assume the DAgger argument.
+
+\noindent\textbf{Model-assisted annotation.} Verifying a model's proposal is much faster than labelling from scratch:
+a yes/no check of a box took 1.6\,s against 26\,s for drawing one~\cite{papadopoulos2016we}, and model-in-the-loop
+data engines built SAM and SAM~2~\cite{kirillov2023segment,ravi2025sam2}. The price is anchoring: people accept
+plausible wrong proposals~\cite{papadopoulos2016we,desmond2021increasing}, pre-annotation shifts labels towards the
+model and inflates its measured accuracy~\cite{berzak2016anchoring,schroeder2025just}, and costly corrections increase
+wrong acceptances~\cite{beck2025bias}. We follow these works in labelling the test set blind and in measuring accept
+bias on a subset. In-situ labelling in AR~\cite{smith2019labelar,qian2022arnnotate,stanescu2026seeing} is the closest
+precedent for collecting labels where the task happens.

@@ -1,0 +1,56 @@
+\section{System}
+\label{sec:system}
+
+% Facts in this section are taken from the code on branch valentin/demo-day-setup (Dec 2026) and docs/server.md.
+
+\begin{figure}[t]
+  \centering
+  \fbox{\parbox[c][4cm][c]{0.95\columnwidth}{\centering\todo{Figure: concept / pipeline (poster Fig.~1 and the
+  6-stage pipeline). Headset photos are kept out of the repo; add them in Overleaf.}}}
+  \caption{The robot-proxy loop. The VLM's next step lights up in the room; the person carries it out or corrects it.}
+  \label{fig:concept}
+\end{figure}
+
+The system consists of the Quest~3 app (Unity, MRTK3, OpenXR) and a Python server on a laptop, which forwards the
+planner to a GPU node (an RTX~4090 on the ETH Euler cluster) and runs SAM~2 locally. One step of the loop has six
+stages (Fig.~\ref{fig:concept}).
+
+\noindent\textbf{1. Capture.} The app takes a frame from the headset's RGB passthrough camera together with the
+camera's pose at capture time and its intrinsics. The goal is spoken (Whisper large-v3-turbo~\cite{radford2023whisper})
+or typed. Right after the capture, a $40\times40$ grid of depth ray casts against the room mesh records the depth along
+the capture camera's rays, so that the answer can be placed in the room as it was at capture time, whatever the
+person does while the model thinks.
+
+\noindent\textbf{2. Task card.} An optional short text per task adds context the camera cannot see, such as what is
+in a closed drawer or how a given machine works. It is context, not a script: it does not list the steps.
+
+\noindent\textbf{3. Plan and point.} The planner (Qwen3.5-4B by default) receives the frame, the goal and the verified
+history, and answers in JSON: the next subtask, the target object and the part to touch, a point on that part, and
+for a step that moves something a place point on the surface where it goes. Plans are kept coarse: moving an object is
+three steps (grasp, move to the place, put down).
+
+\noindent\textbf{4. Segment.} SAM~2.1~\cite{ravi2025sam2} takes the point as a positive click and returns three
+masks. If the step names a part (handle, knob, lid, \dots) the smallest valid mask is chosen, otherwise the largest;
+only the connected piece at the point is kept. For a place, SAM is clicked again on the top or the side of the place
+object depending on the wording (``on'', ``into'', ``against''), with a negative click on the moved object.
+
+\noindent\textbf{5. Anchor.} The point is back-projected with the capture pose; its depth is the median of the grid
+cells inside the mask. The mask is scaled to metres at that depth and shown on a quad through the anchored point.
+
+\noindent\textbf{6. Show.} The part to touch is lit and the rest of the view is dimmed, with the mask's outline as the
+edge. A fixed set of cues is matched to the step by its verb: an arc from the object to the place for a move (with
+the hand's progress along it), a bent arrow around the surface normal for a turn (its direction from the wording:
+``unscrew'' counter-clockwise), an arrow for press and open, and the place lit for a put.
+
+\noindent\textbf{Checking a step.} Whether a step is done is decided by a second VLM call that sees the photo taken
+when the step was given (BEFORE) and the current one (NOW). \todo{Watch interval and how a check is triggered in
+autonomous mode.}
+
+\noindent\textbf{Interaction.} Every step can be accepted, corrected or rejected, by hand or by voice. Reject lets the
+person drag the point onto the right part and/or choose or say the right step; the model is then asked again with the
+correction as a hint.
+
+\noindent\textbf{Recording and benchmark mode.} Every request, answer, photo, pose and user action is recorded per
+session. In benchmark mode, a card next to the panel switches between models (one loaded at a time, including
+fine-tuned checkpoints) and summarises each trial (steps, first-try rate, rejects, time, model latency). Models that
+only point (MolmoPoint) run behind a planner.
