@@ -1,45 +1,31 @@
 \section{Introduction}
 \label{sec:intro}
 
-% Storyline (agreed 15 Dec 2026): see what the model is about to do, correct only what is wrong, learn from the
-% corrections. The robot is replaced by a person (robot proxy); a robot / VLA version is future work (Sec. VII).
+As vision-language models (VLMs) improve, robot stacks hand them the high-level decisions: which step comes next,
+which object to act on and where to touch it~\cite{ahn2022saycan,driess2023palme,yuan2024robopoint}. Such a planner
+can be wrong in two ways that look the same from outside: the wrong step, or the right step with the wrong target. On
+a robot both only show when the step is executed, mixed with the controller's errors, and every test costs robot time.
 
-As vision-language models (VLMs) improve, more robot stacks hand the high-level decisions to them: which step comes
-next, which object to act on and where to touch it~\cite{ahn2022saycan,driess2023palme,yuan2024robopoint,
-shi2025hirobot,geminiroboticsteam2025gemini15}. Such a planner can be wrong in two ways that
-look the same from outside: it can choose the wrong step, or the right step with the wrong target. On a robot, both
-only show when the step is executed, mixed with errors of the controller below, and every test costs robot time.
+A second problem is data. Open models rarely work out of the box in a new scene: in our pilot a 4B model solves a
+short task in most trials but not a multi-step one, and fine-tuning on in-domain data raises such models
+substantially~\cite{zhang2026chronograph,chen2023egoplan}. One level down, open vision-language-action models
+likewise ``struggle with novel robot setups and require fine-tuning''~\cite{kim2025finetuning}. Data from the place of
+deployment is needed anyway, and labelling recorded photos at a desk is slow.
 
-A second problem is data. Open models rarely work out of the box in a new scene: our own pilot shows a 4B model that
-solves a simple task in most trials but not a multi-step one such as preparing a coffee, and fine-tuning on
-in-domain data raises such models substantially~\cite{zhang2026chronograph,chen2023egoplan}. The same holds one
-level down: open vision-language-action models ``struggle with novel robot setups and require fine-tuning to achieve
-good performance''~\cite{kim2025finetuning}. There is no usable zero-shot round; data from the place of deployment is
-needed anyway. Collecting it is costly: labelling recorded photos at a desk is slow, and most of the effort goes to cases the model
-already handles.
-
-We address both with a person as the robot's proxy. In a mixed reality headset the person sees the planner's current
-step in the room before acting: the part to touch is highlighted with a SAM~2 mask~\cite{ravi2025sam2} anchored in 3D,
-and the step type adds a cue such as an arc to the place for a move. The person carries the step out as a robot
-would, or corrects it with one gesture. Because a person executes, there are no control errors: what goes wrong is the
-planner's. And because the person reacts to the model's own answers in the situations the model leads to, every
-verification is a label of the kind DAgger~\cite{ross2011reduction} asks for, collected at the cost of doing the task.
-
-The app has two modes. In \emph{autonomous} mode the model checks progress on its own from the live camera, as it
-would on a robot; this is a benchmark of the closed loop. In \emph{data collection} mode the person decides when the
-model looks again and verifies every answer, so that each label belongs to one decision; this yields clean training
-samples. We use both: the first to compare VLMs inside the app, the second to collect data, fine-tune the planner on
-it, and test whether the data is worth the human time spent on it.
+We address both with a person as the robot's proxy (Fig.~\ref{fig:teaser}). In a mixed reality headset the person
+sees the planner's step in the room before acting: the part to touch is highlighted with a SAM~2
+mask~\cite{ravi2025sam2} anchored in 3D, and the step type adds a cue such as an arc to the place of a move. The person
+carries the step out as a robot would, or corrects it with one gesture. Since a person executes, what goes wrong is
+the planner's; and since the person reacts to the model's own answers, every verification is a label on the states
+the model leads to, as in DAgger~\cite{ross2011reduction}.
 
 \noindent\textbf{Contributions.}
 \begin{itemize}
-  \item A mixed reality robot-proxy testbed on a Meta Quest~3 that shows a VLM's plan, its target as a 3D-anchored
-        SAM~2 mask and a step-type cue in the room, and lets the person accept, correct or reject each step
-        (Sec.~\ref{sec:system}).
-  \item A data collection protocol in which the model plans the whole task as a subtask list with statuses and every
-        turn is verified in place, giving training samples from the model's own answers (Sec.~\ref{sec:collection}).
-  \item An in-app benchmark of five open VLMs on planning, grounding and step checking in a live loop
-        (Sec.~\ref{sec:exp-models}).
-  \item A fine-tuning study showing \todo{whether and by how much} data collected with the app improves the planner on
-        held-out scenes, compared with the same human time spent on desk labelling (Sec.~\ref{sec:exp-finetune}).
+  \item A Quest~3 app that shows a VLM planner's step, its target as a 3D-anchored SAM~2 mask and a step-type cue,
+        and lets the person accept, correct or reject it, with an autonomous and a data collection mode
+        (Sec.~\ref{sec:method}).
+  \item A comparison of five open VLMs as the planner inside the live loop, and a fine-tuning study on data collected
+        with the app (Sec.~\ref{sec:experiments}).
+  \item Ablations of the visual guidance and a user study comparing novices with expert users
+        (Sec.~\ref{sec:ablation}).
 \end{itemize}

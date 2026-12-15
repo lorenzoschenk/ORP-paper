@@ -1,7 +1,21 @@
 # ORP paper
 
-Paper on the mixed reality robot-proxy app (code: `MixedReality_OnlineRobotPlanning`). LaTeX, IEEE conference
-template (`IEEEtran`, built into Overleaf and TeX Live).
+Course report on the mixed reality robot-proxy app (code: `MixedReality_OnlineRobotPlanning`). LaTeX, official CVPR
+template (`cvpr.sty`, `ieeenat_fullname.bst` from [cvpr-org/author-kit](https://github.com/cvpr-org/author-kit),
+release CVPR2027-v1).
+
+## Course requirements (due 22 January 2027)
+
+- CVPR template; at most **6 pages + 1 extra page with figures only** (no text). References are not counted (CVPR
+  rule; confirm with the TAs).
+- Reviewed as a CVPR paper: clarity, discussion of results, reasoning behind decisions, qualitative and quantitative
+  figures, user study, conclusions.
+- Related work and method **brief**: the works we build on, and only what we changed or built, not other people's
+  models in detail.
+- The **user study goes in the ablation section** (`sections/ablation.tex`): qualitative (questionnaire on look and
+  use) and quantitative (time of test users against ours as the experienced users).
+- The app may be improved until the deadline.
+- Also due: a **teaser video** of the app (examples: https://github.com/MixedRealityETHZ). Not part of this repo.
 
 ## Overleaf
 
@@ -19,25 +33,24 @@ Local build: `latexmk -pdf main.tex`.
 
 ## Layout
 
-- `main.tex`: title, authors, packages, `\todo{}` (orange) and `\tbd` (red XX for numbers we don't have yet).
-  `\showtodosfalse` hides them.
-- `sections/`: one file per section, so several people can edit at once.
-- `refs.bib`: only entries checked against their arXiv / venue page (see `notes/literature/`). Several 2025-2026
-  entries are cited as arXiv preprints: check for a later venue before submission.
-- `notes/literature/`: the literature review (Dec 2026), one file per area: summaries, how each paper relates to ours,
-  and the gap analysis.
+- `main.tex`: title, authors, section order. `preamble.tex`: packages, `\todo{}` (orange), `\tbd` (red XX for numbers
+  we don't have yet; `\showtodosfalse` hides both) and `\figbox` (placeholder for a missing figure).
+- `sections/`: one file per section, so several people can edit at once. `teaser` (figure on page 1), `abstract`,
+  `introduction`, `related`, `method` (pipeline and the two modes), `experiments` (planner comparison,
+  fine-tuning), `ablation` (system components and the user study), `conclusion` (limitations, future work),
+  `figures_page` (the extra figures-only page, before the references).
+- `refs.bib`: the whole literature library (272 entries, checked against their arXiv / venue page); only the cited
+  ones (about 30) appear in the PDF. Several 2025-2026 entries are arXiv preprints: check for a later venue.
+- `notes/literature/`: the literature review (Dec 2026), one file per area.
 
 ## Scope (team meeting, 15 Dec 2026)
 
-- **The paper is the headset study:** the app as a robot-proxy testbed, its two modes, the in-app model comparison,
-  and fine-tuning Qwen3.5-4B on data collected with the app to show the data is worth the human time.
-- **Robot / VLA deployment is out of scope:** only in Discussion as future work (the headset showing a VLA's intent,
-  correction by Reject and teleoperation takeover).
-- Shared claim: correcting a model while it runs gives better training data per hour of human time than labelling
-  from scratch.
+- **The report is the headset study:** the app as a robot-proxy testbed, its two modes, the in-app model comparison,
+  fine-tuning Qwen3.5-4B on data collected with the app, and the user study.
+- **Robot / VLA deployment is out of scope:** a short future-work paragraph only.
 
 ## Status
 
-Written: structure, introduction, related work, system, modes and protocol, experiment design, pilot table (from the
-poster), discussion. Open: everything marked `\todo` / `\tbd`, chiefly the fine-tuning study (Q2), dataset
-statistics, figures and the user-study numbers.
+Draft: 4 pages of text, figure page, references. Open: everything marked `\todo` / `\tbd`: the figures (headset
+photos), the user study (run it, fill Table 3 from the session logs), the component ablations, the fine-tuning
+results.

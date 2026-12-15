@@ -1,0 +1,22 @@
+%% Packages and macros, loaded by main.tex before hyperref (as in the CVPR author kit's preamble.tex).
+
+\usepackage{cuted}    % two-column teaser (strip environment)
+\usepackage{caption}  % \captionof for the teaser
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+
+% Open points in the text. \todo{...} shows in orange; set \showtodosfalse for a clean PDF.
+\newif\ifshowtodos
+\showtodostrue
+\newcommand{\todo}[1]{\ifshowtodos{\color{orange}[TODO: #1]}\fi}
+% Numbers we do not have yet: shown as XX in red, so nothing invented slips into a draft.
+\newcommand{\tbd}{{\color{red}XX}}
+
+% Placeholder for a figure whose image is not in the repo yet (headset photos are added in Overleaf).
+\newcommand{\figbox}[2]{\fbox{\parbox[c][#1][c]{0.95\linewidth}{\centering\small\todo{#2}}}}
+
+% When just above the page limit, at the very end: shrinks text by up to ~1/6 page.
+% \usepackage{microtype}

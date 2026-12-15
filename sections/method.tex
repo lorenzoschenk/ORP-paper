@@ -1,0 +1,61 @@
+\section{Method}
+\label{sec:method}
+
+% What we built. Facts from the app code (branch valentin/demo-day-setup, Dec 2026) and docs/server.md. Models we
+% use unchanged (Qwen, SAM 2, Whisper) are not explained here (course rule).
+
+\begin{figure}[t]
+  \centering
+  \figbox{4cm}{Pipeline: capture (frame, pose, depth grid) $\rightarrow$ plan and point (VLM) $\rightarrow$ segment
+  (SAM~2) $\rightarrow$ anchor $\rightarrow$ show cue $\rightarrow$ accept / check / reject (poster Fig.~1).}
+  \caption{One step of the loop. The laptop server forwards the frame to the planner on a GPU node and runs SAM~2;
+  the headset anchors the answer with the pose and depth recorded at capture time.}
+  \label{fig:pipeline}
+\end{figure}
+
+The system consists of a Quest~3 app (Unity, MRTK3, OpenXR) and a Python server on a laptop, which forwards the
+planner to a GPU node (an RTX~4090 on the ETH Euler cluster) and runs SAM~2.1 locally. One step has six stages
+(Fig.~\ref{fig:pipeline}).
+
+\noindent\textbf{1. Capture.} The app takes a frame from the headset's RGB passthrough camera with the camera's pose at
+capture time and its intrinsics. The goal is spoken or typed. Right after the capture, a $40\times40$ grid of depth ray
+casts against the room mesh records the depth along the capture camera's rays, so the answer can be placed as the room
+was at capture time, whatever the person does while the model thinks.
+
+\noindent\textbf{2. Task card.} An optional short text per task adds context the camera cannot see, such as what is in
+a closed drawer. It does not list the steps.
+
+\noindent\textbf{3. Plan and point.} The planner (Qwen3.5-4B by default) receives the frame, the goal and the verified
+history and answers in JSON: the next subtask, the target object and part, a point on that part, and for a step that
+moves something a place point on the surface where it goes. Plans are coarse: moving an object is grasp, move, put.
+
+\noindent\textbf{4. Segment.} SAM~2.1 takes the point as a positive click. Of its three masks, the smallest valid one
+is chosen if the step names a part (handle, knob, lid, \dots), otherwise the largest; only the connected piece at the
+point is kept. For a place, SAM is clicked again on the top or the side of the place object depending on the wording
+(``on'', ``into'', ``against''), with a negative click on the moved object.
+
+\noindent\textbf{5. Anchor.} The point is back-projected with the capture pose; its depth is the median of the grid
+cells inside the mask. The mask is scaled to metres at that depth.
+
+\noindent\textbf{6. Show.} The part to touch is lit and the rest of the view dimmed, with the mask's outline as the
+edge. A cue is matched to the step by its verb: an arc from the object to the place for a move (with the hand's
+progress along it), a bent arrow for a turn, an arrow for press and open, and the place lit for a put.
+
+\noindent\textbf{Checking and correcting.} Whether a step is done is decided by a second VLM call on the photo taken
+when the step was given (BEFORE) and the current one (NOW). Every step can be accepted, corrected or rejected, by hand
+or by voice; Reject lets the person drag the point onto the right part and/or choose or say the right step, and the
+model is asked again with the correction as a hint.
+
+\subsection{Two modes}
+\label{sec:modes}
+
+A realistic test and clean data need opposite things. In \emph{autonomous} mode the model checks progress on its own
+from the live view, as it would on a robot. Then it tends to call steps done early, and a label can no longer be
+assigned to one decision. In \emph{data collection} mode the model plans the whole task at every turn, as a list of at
+most ten subtasks marked completed, active or pending, plus the target of the active one; it is never told whether
+the last action worked. The person drives every turn: \textbf{Accept} (the answer becomes a sample), \textbf{Check}
+(the step is done, look again; \textbf{Done} overrules a model that disagrees), \textbf{Reject} (the corrected answer
+becomes the sample) and \textbf{End}. Each sample is the prompt as at inference time, the image(s) and the verified
+JSON answer; whether it was accepted or corrected is kept. Every request, answer, photo, pose and user action is also
+logged per session, which gives the timings of the user study. A \emph{benchmark} card switches between models (one
+loaded at a time, including fine-tuned checkpoints).

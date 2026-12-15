@@ -1,50 +1,44 @@
-% Main file of the paper. Overleaf picks it up as the main document (the only file with \documentclass).
-% Template: IEEE conference (IEEEtran, part of TeX Live / Overleaf). Switch the class for the venue we choose.
-\documentclass[conference]{IEEEtran}
+% Course report, due 22 January 2027. Official CVPR template (cvpr-org/author-kit, release CVPR2027-v1).
+% Limit: 6 pages of text + 1 extra page with figures only (no text); references are not counted (CVPR rule,
+% to be confirmed with the TAs). The user study goes in the ablation section (Sec. 5).
 
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{cite}
-\usepackage{amsmath,amssymb}
-\usepackage{graphicx}
-\usepackage{booktabs}
-\usepackage{multirow}
-\usepackage{xcolor}
-\usepackage{url}
-\usepackage[hidelinks]{hyperref}
+\documentclass[10pt,twocolumn,letterpaper]{article}
 
-% Open points in the text. \todo{...} shows in orange; set \showtodosfalse to hide them for a clean PDF.
-\newif\ifshowtodos
-\showtodostrue
-\newcommand{\todo}[1]{\ifshowtodos{\color{orange}[TODO: #1]}\fi}
-% Numbers we do not have yet: shown as XX in red, so nothing invented slips into a draft.
-\newcommand{\tbd}{{\color{red}XX}}
+\usepackage[pagenumbers]{cvpr}  % camera-ready layout (names shown, no line numbers) with page numbers
+% \usepackage[review]{cvpr}     % anonymous review version with line numbers
 
-\begin{document}
+\input{preamble}
+
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+
+\def\confName{CVPR}
+\def\confYear{2027}
 
 \title{Inferring and Visualizing Affordances for Online Robot Planning:\\
 A Mixed Reality Testbed with a Human as Robot Proxy}
-% Working title from the poster. Alternative: "See It, Correct It, Learn From It: Verifying VLM Robot Planners
-% in Mixed Reality and Fine-Tuning on the Corrections".
 
-\author{
-\IEEEauthorblockN{Lorenzo Schenk, Valentin Simonis, Ismail El Minawi, Constantin von Wuthenau, Chenyangguang Zhang}
-\IEEEauthorblockA{ETH Z\"urich}
-% TODO: author order, affiliations, e-mails; supervisor(s) as co-authors to be agreed.
+\author{Lorenzo Schenk \quad Valentin Simonis \quad Ismail El Minawi \quad Constantin von Wuthenau\\
+Supervisor: Chenyangguang Zhang\\
+ETH Z\"urich
+% TODO: author order; supervisor as author or in the acknowledgements.
 }
 
+\begin{document}
 \maketitle
-
+\input{sections/teaser}
 \input{sections/abstract}
 \input{sections/introduction}
 \input{sections/related}
-\input{sections/system}
-\input{sections/collection}
+\input{sections/method}
 \input{sections/experiments}
-\input{sections/discussion}
+\input{sections/ablation}
 \input{sections/conclusion}
-
-\bibliographystyle{IEEEtran}
-\bibliography{refs}
+\input{sections/figures_page}
+{
+    \small
+    \bibliographystyle{ieeenat_fullname}
+    \bibliography{refs}
+}
 
 \end{document}

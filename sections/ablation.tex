@@ -1,0 +1,66 @@
+\section{Ablations and User Study}
+\label{sec:ablation}
+
+% Course rule: the user study goes in this section; qualitative (questionnaire) and quantitative (time of test users
+% against ours as the experienced users).
+
+\subsection{System components}
+\label{sec:abl-components}
+
+We remove one component at a time and replay recorded sessions offline (same frames, same planner answers).
+\begin{itemize}
+  \item \textbf{Place grounding.} The model's place point alone against the SAM surface click of
+        Sec.~\ref{sec:method}. On 8 recorded put and move photos, the SAM click found the top face 6 times, the whole
+        box once, and nothing next to the hand once; \todo{the model point alone: \tbd{}/8, more photos}.
+  \item \textbf{Depth at capture.} The 3D marker from the depth grid recorded at capture against one live ray cast
+        when the answer arrives: \todo{marker error in cm against a hand-placed reference, \tbd{} steps}.
+  \item \textbf{Mask choice.} Part words choose the smallest mask, against always the largest or the
+        highest-scoring: \todo{share of masks judged correct}.
+\end{itemize}
+
+\subsection{User study}
+\label{sec:user-study}
+
+\noindent\textbf{Participants and procedure.} \tbd{} participants who had not used the app before (novices) and the
+four authors (experts) each did \todo{two tasks, e.g.\ T1 ``put the phone into the box'' (3 steps) and T2 ``prepare
+a coffee'' (\tbd{} steps)} in data collection mode with Qwen3.5-4B. Novices first watched a two-minute tutorial video
+and did one practice task. Within the tasks, the step guidance was varied in counterbalanced order: \textbf{G1} the
+step as text only, \textbf{G2} text and a circle at the point (no mask), \textbf{G3} the full app (mask and cue).
+
+\noindent\textbf{Quantitative measures.} From the session logs: task success, total time, \emph{user time} (total time
+minus the time spent waiting for the model, which does not depend on the user), time per step, rejects, and the
+observer's count of wrong-target actions. We report the novices' user time relative to the experts' as a measure of
+how easy the app is to learn.
+
+\noindent\textbf{Qualitative measures.} After the tasks, each participant filled in the System Usability Scale
+(SUS)~\cite{brooke1996sus}, the raw NASA-TLX~\cite{hart1988nasatlx} and five statements rated 1--7: the instructions
+were easy to follow; the mask showed clearly what to touch; the action cues (arc, arrow) were clear; rejecting and
+correcting was intuitive; the purpose of the app became clear. Two open questions asked what was confusing and what
+to change.
+
+\begin{table}[t]
+  \centering
+  \caption{User study, mean (std); \tbd{} novices, 4 experts. User time excludes waiting for the model. \todo{fill from the logs.}}
+  \label{tab:user}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    & Novices & Experts & Ratio \\
+    \midrule
+    Success T1 / T2       & \tbd{} / \tbd{} & \tbd{} / \tbd{} & -- \\
+    User time T1 [s]      & \tbd{} & \tbd{} & \tbd{} \\
+    User time T2 [s]      & \tbd{} & \tbd{} & \tbd{} \\
+    Rejects per task      & \tbd{} & \tbd{} & -- \\
+    SUS (0--100)          & \tbd{} & -- & -- \\
+    NASA-TLX (0--100)     & \tbd{} & -- & -- \\
+    \midrule
+    Step time [s], G1/G2/G3 & \multicolumn{2}{c}{\tbd{}\,/\,\tbd{}\,/\,\tbd{}} & -- \\
+    Wrong target, G1/G2/G3 & \multicolumn{2}{c}{\tbd{}\,/\,\tbd{}\,/\,\tbd{}} & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\noindent\textbf{Results.} \todo{Table~\ref{tab:user} and Fig.~\ref{fig:userstudy}: how close novices come to the
+experts, which guidance helps, the questionnaire scores and the most common open answers.} At the course's demo day,
+visitors also rated the five statements \todo{n and means; informal, reported as such}.

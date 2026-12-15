@@ -1,6 +1,16 @@
-\section{Conclusion}
+\section{Discussion and Conclusion}
 \label{sec:conclusion}
 
-A VLM planner's decisions become visible and checkable in the real world without a robot: a person in a mixed reality
-headset carries out each step in the robot's place, and every verification becomes a training sample from the model's
-own answers. \todo{One sentence on the fine-tuning result and one on what it means for collecting planner data.}
+\noindent\textbf{Limitations.} A step takes about 6\,s on one GPU, which a person notices. The depth grid is coarse,
+so masks on thin objects can slip to the surface behind them. The cues are a closed vocabulary of step types. A person
+is not a robot: the testbed checks the planner's decisions, not whether a given robot can carry them out. Accepting is
+cheaper than correcting, so the data may lean towards the model's own answers~\cite{papadopoulos2016we}.
+
+\noindent\textbf{Future work.} The same interface could supervise a robot running a vision-language-action model,
+showing its intent before it acts: the subtask for models that write one~\cite{pi2025pi05}, or subtask probabilities
+read from its activations by a probe~\cite{lu2025probing}. The person would reject a wrong subtask or take over a
+wrong motion by teleoperation, and each correction would be robot data from the place of deployment.
+
+\noindent\textbf{Conclusion.} A VLM planner's decisions become visible and checkable in the real world without a
+robot: a person in a mixed reality headset carries out each step in the robot's place, and every verification
+becomes a training sample. \todo{One sentence each on the fine-tuning result and the user study.}

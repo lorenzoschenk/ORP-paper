@@ -1,0 +1,22 @@
+% The extra page: figures only, no text (course rule). Captions only. Must stay page 7; references follow.
+\clearpage
+\begin{figure*}[t]
+  \centering
+  \figbox{10cm}{Qualitative results, a grid of headset captures: rows = models (Qwen3.5-4B, Qwen3.5-9B, Qwen3-VL-8B,
+  Molmo2-4B), columns = steps of one task (grasp mask, move arc, put place, turn arrow); one failure per model
+  (point off the object, wrong part, step called done too early).}
+  \caption{Qualitative results of the planners in the app. Green frame: step and target right; red: wrong.}
+  \label{fig:qualitative}
+\end{figure*}
+\begin{figure*}[t]
+  \centering
+  \begin{minipage}{0.49\linewidth}\centering
+    \figbox{6cm}{User time per task, novices (points) and experts (line).}
+  \end{minipage}\hfill
+  \begin{minipage}{0.49\linewidth}\centering
+    \figbox{6cm}{Questionnaire: the five 1--7 statements as stacked bars, SUS per participant.}
+  \end{minipage}
+  \caption{User study. Left: user time (without waiting for the model) per task. Right: questionnaire answers.}
+  \label{fig:userstudy}
+\end{figure*}
+\clearpage

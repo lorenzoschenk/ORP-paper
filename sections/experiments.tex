@@ -1,32 +1,24 @@
 \section{Experiments}
 \label{sec:experiments}
 
-We ask three questions.
-\textbf{Q1:} How do current open VLMs perform as the planner inside the loop?
-\textbf{Q2:} Does fine-tuning on data collected with the app improve the planner, and is the app a better use of human
-time than labelling at a desk?
-\textbf{Q3:} Can people follow and correct the planner through the interface?
-
-% Metrics follow ChronoGraph [zhang2026chronograph] where possible, so numbers sit next to theirs:
-% next-step exact match (with accepted paraphrases), point soft score exp(-8 d) with d the normalized distance
-% from the point to the target box (d = 0 inside), and hit rate (d = 0).
-
-\subsection{Q1: Models in the loop}
+\subsection{Planner models in the loop}
 \label{sec:exp-models}
 
 \noindent\textbf{Setup.} Five VLMs ran in autonomous mode on the same goal and scene, four trials each: Qwen3.5-4B,
-Qwen3.5-9B, Qwen3-VL-8B, Qwen3-VL-4B~\cite{bai2025qwen3vl} and Molmo2-4B~\cite{deitke2025molmo}, with the same prompts,
-task card, SAM~2 and app. \todo{Goal and scene of the pilot; how ``point on object'' and ``mask correct'' were
-judged.}
+Qwen3.5-9B~\cite{qwen2026qwen35}, Qwen3-VL-8B, Qwen3-VL-4B~\cite{bai2025qwen3vl} and Molmo2-4B~\cite{clark2026molmo2},
+with the same prompts, task card, SAM~2 and app. \todo{Goal and scene; how ``point on object'' and ``mask correct''
+were judged.}
 
 \begin{table}[t]
   \centering
-  \caption{Pilot: five VLMs in the app, 4 trials each, same goal and scene. Inference: VLM and SAM~2 on the server,
-  median per step. From the demo-day poster; to be repeated on the full task set.}
+  \caption{Five VLMs as the planner in the app, 4 trials each, same goal and scene. Time is the median per step
+  (VLM and SAM~2). Pilot from the demo day; \todo{repeat on the full task set}.}
   \label{tab:pilot}
+  \small
+  \setlength{\tabcolsep}{3.5pt}
   \begin{tabular}{@{}lccccc@{}}
     \toprule
-    Model & Goal & Interv./trial & s/step & Point on obj. & Mask corr. \\
+    Model & Goal & Interv. & s/step & Point on obj. & Mask corr. \\
     \midrule
     Qwen3.5-4B  & 3/4 & \textbf{0.50} & 6.2 & \textbf{100\%} & 76\% \\
     Qwen3.5-9B  & \textbf{4/4} & 0.75 & 11.2 & 81\% & \textbf{84\%} \\
@@ -37,43 +29,23 @@ judged.}
   \end{tabular}
 \end{table}
 
-\noindent\textbf{Result.} Table~\ref{tab:pilot}. Qwen3.5-4B needed the fewest interventions and always pointed at the
-object, at about half the time per step of the 9B model, so we use it as the planner. Qwen3-VL-4B failed the task in
-all trials. \todo{Repeat on the full task set with more trials; add the planner + MolmoPoint pair.}
+\noindent\textbf{Result.} Table~\ref{tab:pilot}. Qwen3.5-4B needed the fewest interventions per trial and always
+pointed at the object, at about half the time per step of the 9B model, so we use it as the planner. Qwen3-VL-4B
+failed in all trials. \todo{Failure modes seen (figure page, Fig.~\ref{fig:qualitative}).}
 
-\subsection{Q2: Fine-tuning on the collected data}
+\subsection{Fine-tuning on the collected data}
 \label{sec:exp-finetune}
 
-\noindent\textbf{Data.} \todo{Tasks (3--5, short enough to finish, long enough to need a plan), scenes, number of
-episodes and samples, collection time.} Test data is collected separately in scenes and, for a second split, with
-tasks that never occur in training, and labelled without showing the model's answer.
+\noindent\textbf{Data.} \todo{Tasks, scenes, episodes, samples, share accepted / corrected, collection time.} Test
+data is collected in separate scenes and labelled without showing the model's answer.
 
-\noindent\textbf{Training.} LoRA~\cite{hu2022lora} on Qwen3.5-4B with the samples in the chat format of inference
-time. \todo{Hyperparameters, GPU, training time.}
+\noindent\textbf{Training and conditions.} LoRA~\cite{hu2022lora} on Qwen3.5-4B with the samples in the chat format
+of inference time \todo{hyperparameters}. We compare the \emph{base} model with fine-tuning on (i) samples verified in
+the headset (\emph{app}) and (ii) the same photos labelled at a desk with the model's answer shown (\emph{desk}), at
+equal human time. \todo{Optional: a second round collected with the fine-tuned model.}
 
-\noindent\textbf{Conditions.} Each trained on data from the same human time budget:
-\begin{enumerate}
-  \item \emph{Base}: Qwen3.5-4B without fine-tuning.
-  \item \emph{App}: samples verified in the headset in data collection mode.
-  \item \emph{Desk, from scratch}: the same photos labelled at a desk without the model's answer.
-  \item \emph{Desk, pre-labelled}: the same photos with the model's answer, corrected at a desk.
-  \item \emph{Teacher}: labels from a larger model without a person. \todo{which model.}
-  \item \emph{Rounds} (if time permits): collection with the fine-tuned model of round $k$, retraining, round $k{+}1$,
-        against one batch of the same size collected with the base model.
-\end{enumerate}
+\noindent\textbf{Metrics.} On the held-out test set: next-subtask accuracy, status accuracy, and the point's hit rate
+and soft score $\exp(-8d)$, with $d$ the normalized distance to the target box, as in~\cite{zhang2026chronograph}.
+In the app: goal success and interventions per trial.
 
-\noindent\textbf{Metrics.} Offline, on the held-out test sets: next-subtask accuracy, status accuracy (is the active
-subtask done), point soft score and hit rate~\cite{zhang2026chronograph}. Online, in the app: goal success,
-interventions per trial and time per trial on held-out scenes, for the base and the best fine-tuned model.
-\todo{Label quality: blind second labels on a subset, agreement of accepted samples with them (accept bias).}
-
-\noindent\textbf{Results.} \todo{Table: conditions $\times$ metrics on both splits. Plot: score against human
-minutes.}
-
-\subsection{Q3: Usability}
-\label{sec:exp-user}
-
-At the course's final demo, visitors used the app and rated five statements from 1 (disagree) to 7 (agree): the
-instructions were easy to follow; the mask showed clearly what to touch; the action cues (arc and arrow) were clear;
-the rejection feature was intuitive (if tried); the purpose of the app became clear. \todo{Number of participants and
-results; this is an informal demo survey, say so.}
+\noindent\textbf{Results.} \todo{Table: base / app / desk $\times$ metrics; score against human minutes.}
