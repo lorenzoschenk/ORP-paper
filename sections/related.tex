@@ -21,8 +21,9 @@ and record the corrections.
 
 \noindent\textbf{Mixed reality for robot data.} Headsets are standard for teleoperation~\cite{cheng2024opentelevision}.
 Recent systems on a Quest~3 show a running policy's next action chunk and record the operator's edits or takeovers as
-training data~\cite{fang2026arise,jiang2026correct}; they correct low-level motion, we correct the high-level step
-and its target.
+training data~\cite{fang2026arise,jiang2026correct}, and VR-DAgger~\cite{zurbrugg2026vrdagger} replays a policy's most
+uncertain rollout segments in VR for correction, cutting collection time per sample by about 40\%. They correct
+low-level motion, we correct the high-level step and its target.
 
 \noindent\textbf{Learning from corrections.} DAgger~\cite{ross2011reduction} labels the states the learner itself
 reaches; human-gated variants let the expert step in only when needed~\cite{kelly2018hgdagger}, and correction data
