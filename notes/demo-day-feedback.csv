@@ -1,0 +1,10 @@
+sheet,instructions,mask,arc_arrow,reject,purpose,vr_ar_before,task,mode,goal_reached,time,improve,note
+1,6,6,5,,6,often,put apple into the basket,auto,yes,21 s,"Where is the beer?",
+2,7,,,,,often,,,,,"(next to item 1) best intro!",
+3,,,,,,often,place banana into box,auto,yes,,"Panel inclination; microphone next to the hand confusing -> mic next to the typed task; left-hand pinch for panel placement or a heads-up panel; when is the mic on? -> hold to talk?; notes could have a different background (less priority)",ratings blank or unreadable in the photo
+4,7,7,6,6,6,often,put apple into bowl,auto,yes,"fast af","SAM mask with eye tracking",
+5,7,6,6,6,7,a few times,put the banana in the bowl,,yes,,,mode not ticked
+6,7,5,6,7,7,a few times,put the banana in the bowl,auto,yes,,,
+7,6,7,6,,7,a few times,put can into box & turn can around,auto,yes,,,
+8,7,7,7,,7,often,fruits in the bowl,auto,no,,"Feld + Countdown wo hinschauen, damit VLM besser versteht, wann eine Aktion fertig ist (a field and countdown where to look, so the VLM can tell when an action is done)",item 4 bracketed (not tried)
+9,7,7,7,,7,a few times,,,,,"Speed",purpose: 6 crossed and 7 filled; counted as 7

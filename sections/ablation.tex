@@ -18,49 +18,43 @@ We remove one component at a time and replay recorded sessions offline (same fra
         highest-scoring: \todo{share of masks judged correct}.
 \end{itemize}
 
-\subsection{User study}
+\subsection{User study at the demo day}
 \label{sec:user-study}
+% Course rule asks for test users' time against ours; no controlled study is run. Timings could come from the
+% demo-day session logs if they were kept (only one time was noted on the sheets).
 
-\noindent\textbf{Participants and procedure.} \tbd{} participants who had not used the app before (novices) and the
-four authors (experts) each did \todo{two tasks, e.g.\ T1 ``put the phone into the box'' (3 steps) and T2 ``prepare
-a coffee'' (\tbd{} steps)} in data collection mode with Qwen3.5-4B. Novices first watched a two-minute tutorial video
-and did one practice task. Within the tasks, the step guidance was varied in counterbalanced order: \textbf{G1} the
-step as text only, \textbf{G2} text and a circle at the point (no mask), \textbf{G3} the full app (mask and cue).
+\noindent\textbf{Procedure.} At the course's demo day, nine visitors used the app in autonomous mode with
+Qwen3.5-4B on a single pick-and-place task each (e.g.\ ``put the banana in the bowl'', ``put the apple into the
+basket''), after a short introduction by one of us. Afterwards they rated five statements from 1 (strongly disagree)
+to 7 (strongly agree), said how often they had used VR or AR before, and could name one thing to improve. The
+sheets were anonymous. This is an informal study: the visitors chose to try the app, all had used VR or AR before
+(five often, four a few times), and the tasks differed.
 
-\noindent\textbf{Quantitative measures.} From the session logs: task success, total time, \emph{user time} (total time
-minus the time spent waiting for the model, which does not depend on the user), time per step, rejects, and the
-observer's count of wrong-target actions. We report the novices' user time relative to the experts' as a measure of
-how easy the app is to learn.
-
-\noindent\textbf{Qualitative measures.} After the tasks, each participant filled in the System Usability Scale
-(SUS)~\cite{brooke1996sus}, the raw NASA-TLX~\cite{hart1988nasatlx} and five statements rated 1--7: the instructions
-were easy to follow; the mask showed clearly what to touch; the action cues (arc, arrow) were clear; rejecting and
-correcting was intuitive; the purpose of the app became clear. Two open questions asked what was confusing and what
-to change.
+\noindent\textbf{Quantitative results.} The goal was reached in 6 of the 7 tasks with a recorded outcome; the failed
+one was the longest (``fruits in the bowl''). Table~\ref{tab:user} and Fig.~\ref{fig:userstudy} show the ratings. All statements have a median
+of 6 or 7; the action cues (arc and arrow) were rated lowest, and only three visitors tried rejecting a step.
 
 \begin{table}[t]
   \centering
-  \caption{User study, mean (std); \tbd{} novices, 4 experts. User time excludes waiting for the model. \todo{fill from the logs.}}
+  \caption{Demo-day ratings, 1--7 (7 = strongly agree). Not every visitor answered every statement.}
   \label{tab:user}
   \small
-  \setlength{\tabcolsep}{4pt}
+  \setlength{\tabcolsep}{3pt}
   \begin{tabular}{@{}lccc@{}}
     \toprule
-    & Novices & Experts & Ratio \\
+    Statement & $n$ & Median & Mean (std) \\
     \midrule
-    Success T1 / T2       & \tbd{} / \tbd{} & \tbd{} / \tbd{} & -- \\
-    User time T1 [s]      & \tbd{} & \tbd{} & \tbd{} \\
-    User time T2 [s]      & \tbd{} & \tbd{} & \tbd{} \\
-    Rejects per task      & \tbd{} & \tbd{} & -- \\
-    SUS (0--100)          & \tbd{} & -- & -- \\
-    NASA-TLX (0--100)     & \tbd{} & -- & -- \\
-    \midrule
-    Step time [s], G1/G2/G3 & \multicolumn{2}{c}{\tbd{}\,/\,\tbd{}\,/\,\tbd{}} & -- \\
-    Wrong target, G1/G2/G3 & \multicolumn{2}{c}{\tbd{}\,/\,\tbd{}\,/\,\tbd{}} & -- \\
+    The instructions were easy to follow   & 8 & 7 & 6.75 (0.46) \\
+    The mask showed clearly what to touch  & 7 & 7 & 6.43 (0.79) \\
+    The arc and arrow were clear           & 7 & 6 & 6.14 (0.69) \\
+    Rejecting was intuitive (if tried)     & 3 & 6 & 6.33 (0.58) \\
+    The purpose of the app became clear    & 7 & 7 & 6.71 (0.49) \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\noindent\textbf{Results.} \todo{Table~\ref{tab:user} and Fig.~\ref{fig:userstudy}: how close novices come to the
-experts, which guidance helps, the questionnaire scores and the most common open answers.} At the course's demo day,
-visitors also rated the five statements \todo{n and means; informal, reported as such}.
+\noindent\textbf{Qualitative results.} The open answers asked for more speed (the model's answer takes several
+seconds per step), a better placed panel (tilted towards the user, or placed with a pinch of the left hand), and a
+clearer microphone: its button next to the hand was confusing and it was not clear when it listens. One visitor
+suggested choosing the mask with eye tracking, another a marked area and countdown for where to look, so the model
+can better tell when an action is done.
